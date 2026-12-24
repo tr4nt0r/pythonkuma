@@ -56,40 +56,32 @@ categories:
 
 autolabeler:
   - label: ':rocket: feature'
-    stop-on-match: true
     title:
       - '/adds/i'
       - '/add method/i'
   - label: ':ghost: bug'
-    stop-on-match: true
     title:
       - '/fix/i'
   - label: ':sparkles: code quality'
-    stop-on-match: true
     title:
       - '/Refactor/i'
   - label: ':test_tube: testing'
-    stop-on-match: true
     files:
       - 'test_*'
       - 'conftest.py'
   - label: ':book: documentation'
-    stop-on-match: true
     title:
       - '/docs:/i'
     files:
       - '*.md'
       - 'mkdocs.yml'
   - label: ':construction_worker_woman: ci'
-    stop-on-match: true
     files:
       - '.github/*'
   - label: ':recycle: dependencies'
-    stop-on-match: true
     title:
       - '/bump/i'
   - label: ':file_cabinet: deprecation'
-    stop-on-match: true
     title:
       - '/Deprecate/i'
 
