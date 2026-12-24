@@ -4,29 +4,36 @@ tag-template: 'v$RESOLVED_VERSION'
 
 categories:
   - title: '💥 Breaking changes'
+    exclusive: true
     semver-increment: major
     when:
       label: ':boom: breaking change'
   - title: '🚀 New Features'
+    exclusive: true
     semver-increment: minor
     when:
       label: ':rocket: feature'
   - title: '👻 Bug Fixes'
+    exclusive: true
     when:
       label: ':ghost: bug'
   - title: '⏳ Deprecations'
+    exclusive: true
     when:
       label: ':file_cabinet: deprecation'
   - title: '📃 Documentation'
+    exclusive: true
     when:
       label: ':book: documentation'
   - title: '🧰 Maintenance'
+    exclusive: true
     when:
       labels:
         - ':building_construction: build'
         - ':construction_worker_woman: ci'
     collapse-after: 5
   - title: '🔬 Other updates'
+    exclusive: true
     when:
       labels:
         - ':nail_care: style'
@@ -35,6 +42,7 @@ categories:
         - ':sparkles: code quality'
         - ':sparkles: enhancement'
   - title: '🧩 Dependency Updates'
+    exclusive: true
     when:
       label: ':recycle: dependencies'
     collapse-after: 5
@@ -48,32 +56,40 @@ categories:
 
 autolabeler:
   - label: ':rocket: feature'
+    stop-on-match: true
     title:
       - '/adds/i'
       - '/add method/i'
   - label: ':ghost: bug'
+    stop-on-match: true
     title:
       - '/fix/i'
   - label: ':sparkles: code quality'
+    stop-on-match: true
     title:
       - '/Refactor/i'
   - label: ':test_tube: testing'
+    stop-on-match: true
     files:
       - 'test_*'
       - 'conftest.py'
   - label: ':book: documentation'
+    stop-on-match: true
     title:
       - '/docs:/i'
     files:
       - '*.md'
       - 'mkdocs.yml'
   - label: ':construction_worker_woman: ci'
+    stop-on-match: true
     files:
       - '.github/*'
   - label: ':recycle: dependencies'
+    stop-on-match: true
     title:
       - '/bump/i'
   - label: ':file_cabinet: deprecation'
+    stop-on-match: true
     title:
       - '/Deprecate/i'
 
