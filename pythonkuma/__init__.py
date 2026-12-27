@@ -11,7 +11,7 @@ from .models import MonitorStatus, MonitorType, UptimeKumaMonitor, UptimeKumaVer
 from .update import UpdateChecker
 from .uptimekuma import UptimeKuma
 
-__version__ = "0.5.3"
+__version__ = "0.5.4"
 
 __all__ = [
     "MonitorStatus",
