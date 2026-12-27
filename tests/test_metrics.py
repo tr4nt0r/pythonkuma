@@ -4,7 +4,12 @@ from http import HTTPStatus
 from typing import Any
 from unittest.mock import AsyncMock, Mock
 
-from aiohttp import ClientError, ClientResponseError, ConnectionTimeoutError
+from aiohttp import (
+    ClientError,
+    ClientPayloadError,
+    ClientResponseError,
+    ConnectionTimeoutError,
+)
 import pytest
 from syrupy.assertion import SnapshotAssertion
 
@@ -73,6 +78,30 @@ async def test_exceptions(
         await uptime_kuma.metrics()
 
     assert e.value.args == error_msg
+
+
+@pytest.mark.parametrize(
+    ("exception", "error_msg"),
+    [
+        (
+            TimeoutError(),
+            ("Request timeout for %s", "http://uptime.example.com/metrics"),
+        ),
+        (ClientPayloadError("Response payload is not completed"), ()),
+    ],
+)
+async def test_metrics_body_read_exceptions(
+    mock_session: AsyncMock, exception: Exception, error_msg: tuple[str, ...]
+) -> None:
+    """Test connection errors while reading the metrics response body."""
+    mock_session.get.return_value.text.side_effect = exception
+    uptime_kuma = UptimeKuma(mock_session, "http://uptime.example.com", "test-apikey")
+
+    with pytest.raises(UptimeKumaConnectionException) as exc_info:
+        await uptime_kuma.metrics()
+
+    assert exc_info.value.args == error_msg
+    assert exc_info.value.__cause__ is exception
 
 
 async def test_metrics_parse_exceptions(mock_session: AsyncMock) -> None:

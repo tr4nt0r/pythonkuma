@@ -94,6 +94,11 @@ class UptimeKuma:
                 url, headers=self._headers, timeout=self._timeout
             )
             request.raise_for_status()
+
+            try:
+                metrics = list(text_string_to_metric_families(await request.text()))
+            except ValueError as e:
+                raise UptimeKumaParseException from e
         except ClientResponseError as e:
             if e.status == HTTPStatus.UNAUTHORIZED:
                 msg = "Authentication failed for %s"
@@ -105,11 +110,6 @@ class UptimeKuma:
             raise UptimeKumaConnectionException(msg, str(url)) from e
         except ClientError as e:
             raise UptimeKumaConnectionException from e
-
-        try:
-            metrics = list(text_string_to_metric_families(await request.text()))
-        except ValueError as e:
-            raise UptimeKumaParseException from e
 
         for metric in metrics:
             if metric.name == "app_version" and metric.samples:
