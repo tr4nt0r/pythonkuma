@@ -37,7 +37,7 @@ include = [
 ]
 
 [[tool.hatch.envs.hatch-test.matrix]]
-python = ["3.14", "3.13", "3.12"]
+python = ["3.14", "3.13", "3.12", "3.15"]
 
 [tool.hatch.envs.default]
 python = "3.14"
